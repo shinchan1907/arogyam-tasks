@@ -1,0 +1,8 @@
+{
+  "name": "ados-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

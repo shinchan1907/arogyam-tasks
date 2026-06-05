@@ -1,0 +1,80 @@
+service: ados-backend
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  environment:
+    FIREBASE_PROJECT_ID: ${env:FIREBASE_PROJECT_ID, ''}
+    FIREBASE_CLIENT_EMAIL: ${env:FIREBASE_CLIENT_EMAIL, ''}
+    FIREBASE_PRIVATE_KEY: ${env:FIREBASE_PRIVATE_KEY, ''}
+
+plugins:
+  - serverless-plugin-typescript
+  - serverless-offline
+
+functions:
+  tasksApi:
+    handler: src/interfaces/http/task-handler.handler
+    events:
+      - http:
+          path: /api/v1/tasks
+          method: any
+          cors: true
+      - http:
+          path: /api/v1/tasks/{proxy+}
+          method: any
+          cors: true
+          
+  campaignsApi:
+    handler: src/interfaces/http/campaign-handler.handler
+    events:
+      - http:
+          path: /api/v1/campaigns
+          method: any
+          cors: true
+      - http:
+          path: /api/v1/campaigns/{proxy+}
+          method: any
+          cors: true
+
+  usersApi:
+    handler: src/interfaces/http/user-handler.handler
+    events:
+      - http:
+          path: /api/v1/users
+          method: any
+          cors: true
+      - http:
+          path: /api/v1/users/{proxy+}
+          method: any
+          cors: true
+
+  analyticsApi:
+    handler: src/interfaces/http/analytics-handler.handler
+    events:
+      - http:
+          path: /api/v1/analytics
+          method: any
+          cors: true
+      - http:
+          path: /api/v1/analytics/{proxy+}
+          method: any
+          cors: true
+
+  mcpApi:
+    handler: src/interfaces/http/mcp-handler.handler
+    events:
+      - http:
+          path: /api/v1/mcp
+          method: any
+          cors: true
+      - http:
+          path: /api/v1/mcp/{proxy+}
+          method: any
+          cors: true
+
+custom:
+  serverless-offline:
+    httpPort: 4000
